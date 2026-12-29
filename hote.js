@@ -4,7 +4,7 @@
   const ecran = document.createElement('div');
   ecran.id = 'connexion';
   document.body.append(ecran);
-  const montre = html => { ecran.innerHTML = `<div class="cx"><h1>Carnet du coach</h1>${html}</div>`; ecran.hidden = false; };
+  const montre = html => { ecran.innerHTML = `<div class="cx"><h1><img src="${document.getElementById('blason').src}" alt="F.C. Franconville">Carnet du coach</h1>${html}</div>`; ecran.hidden = false; };
 
   let donne; const pret = new Promise(r => donne = r);
   const telecharge = (nom, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
