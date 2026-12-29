@@ -89,7 +89,7 @@
   };
   let ouvert = false;
   F.onAuthStateChanged(auth, u => {
-    if (u) { ecran.hidden = true; if (!ouvert) { ouvert = true; attente++; debut = Date.now(); F.waitForPendingWrites(db).catch(() => {}).then(() => { attente--; voyant(); }); donne(base); } }
+    if (u) { ecran.hidden = true; ecran.innerHTML = ''; if (!ouvert) { ouvert = true; attente++; debut = Date.now(); F.waitForPendingWrites(db).catch(() => {}).then(() => { attente--; voyant(); }); donne(base); } }
     else if (ouvert) location.reload(); else formulaire();
   });
   montre('<p>Ouverture…</p>');
