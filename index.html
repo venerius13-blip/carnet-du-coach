@@ -187,6 +187,11 @@ body.plein .atelier{padding:calc(10px + var(--st)) max(10px,var(--sr)) calc(10px
  body.plein .atelier{padding:calc(8px + var(--st)) max(8px,var(--sr)) calc(8px + var(--sb)) max(8px,var(--sl))}
  .large{padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}.bsv{padding-bottom:calc(8px + var(--sb))}
 }
+/* ---- téléphone : toujours debout (min-width évite de réagir au clavier ouvert) ---- */
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px) and (pointer:coarse){
+ body::after{content:"Remettez votre téléphone debout";position:fixed;z-index:80;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);color:var(--ink);font-weight:600;font-size:20px}
+ dialog{visibility:hidden}dialog::backdrop{display:none}html,body{overflow:hidden}
+}
 </style>
 <main id="main"><section class="terrain"><div class="in"><h1>Chargement de vos équipes…</h1></div></section></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog><div id="toast" role="status" hidden></div>
