@@ -116,7 +116,7 @@ dialog{border:0;border-radius:2px;padding:22px;width:min(460px,calc(100vw - 28px
 .sous{display:flex;align-items:center;gap:12px}.sous h1{flex:1;font-size:24px;overflow-wrap:anywhere}.ret1{width:44px;padding:0;font-size:20px;flex:none}
 .lgn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);min-height:64px}.lgn:hover,.match:hover{background:var(--soft)}
 .und{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);padding:12px 14px;line-height:1.35}
-main .eff{grid-template-columns:minmax(0,1fr) 48px 72px 56px;min-height:52px}main div.eff{min-height:0}.eff>*+*{text-align:right}
+main .eff{grid-template-columns:minmax(0,1fr) 48px 72px 56px;min-height:52px}main div.eff{min-height:0;padding-block:0}.eff>*+*{text-align:right}div.eff button{display:flex;justify-content:flex-end;align-items:center;gap:3px;padding:0;min-height:44px;font-size:14px;color:var(--mut);white-space:nowrap}div.eff button:first-child{justify-content:flex-start}div.eff .on{color:var(--ink);font-weight:600}.eff .on i{display:inline;font-style:normal}
 .det{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.det+.det{margin-top:-1px}.det summary{font-weight:600}.det>div{padding-bottom:18px}.rep p{margin-top:2px}
 .gs{display:grid;grid-template-columns:minmax(0,1fr);column-gap:44px}.gl{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),62px);gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.gl .nom{font-weight:600;line-height:1.2;overflow-wrap:anywhere}.gh{border-bottom-color:var(--ink);position:sticky;top:0;background:var(--bg);z-index:2;font-weight:600;font-size:15px;text-align:center;line-height:1.2;padding:8px 0}.gh small{display:block;font-weight:400;color:var(--mut);font-size:13px;min-height:16px}.gh.e2{display:none}
 .cel{text-align:center;padding-inline:4px}textarea.cel{text-align:left;padding:9px 11px}.cel.mod{border-color:var(--bar);box-shadow:0 0 0 1px var(--bar);font-weight:600}.cel.cib{background:var(--soft);outline:2px dashed var(--mut);outline-offset:1px}.avis{padding:0}.avis.plein{border-color:var(--bar);color:var(--bar);font-weight:600}
@@ -373,11 +373,14 @@ function derniere(){const l=Object.entries(S.tests).filter(([,t])=>t.equipe===ui
  const c=d.flatMap(({t})=>avL(t).map(({k,a})=>({p:t.joueur,k,a,v:t.v?.[k]??null})));return{d,c,txt:c.length==1?`${nom(S.joueurs[c[0].p])}, ${court(tousCrit().find(x=>x.id==c[0].k)||{g:'',nom:''}).toLowerCase()} : ${vf(c[0].a)} → ${vf(c[0].v)}`:c.length+' résultats'}}
 
 function vEquipe(){const js=joueurs(),e=eq();if(ui.j&&S.joueurs[ui.j]?.equipe===ui.eq)return vJoueur(ui.j);
- const L=js.map(j=>({j,g:general(j.id),t:taux(j.id),m:noteM(j.id)})),mt=moy(L.map(x=>x.t));
+ const L=js.map(j=>({j,g:general(j.id),t:taux(j.id),m:noteM(j.id)})),mt=moy(L.map(x=>x.t)),[tk,ts]=(ui.tri||'').split(':');
+ // Tri par colonne ; sans note, toujours en bas
+ if(tk)L.sort((a,b)=>(a[tk]==null)-(b[tk]==null)||(a[tk]-b[tk])*ts||0);
+ const th=(k,l)=>`<button type="button" data-a="tri" data-v="${k}" ${tk==k?'class="on"':''} aria-label="${l}, ${tk!=k?'trier':ts>0?'trié du plus bas au plus haut':'trié du plus haut au plus bas'}">${tk==k?`<i>${ts>0?'↑':'↓'}</i>`:''}${l}</button>`;
  if(!js.length)return`<div class="in"><section class="sec"><h1>${esc(e.nom)}</h1>${besoinJ()}<div>${btn('dlg','Options de l’équipe','g','data-k="options"')}</div></section></div>`;
  return`<div class="in"><section class="sec"><div class="row"><h1 class="sp">${esc(e.nom)}</h1>${btn('dlg','Options','g','data-k="options"')}</div>
  <div class="kpi" style="margin-left:0"><div><b>${nk(moy(L.map(x=>x.g)))}</b>tests</div><div><b>${mt==null?'–':Math.round(mt)+' %'}</b>présence</div><div><b>${nk(moy(L.map(x=>x.m)))}</b>matchs</div></div>
- <div class="grille">${['','e2'].map(c=>`<div class="eff ${c}"><span>${js.length} ${jr(js.length)}</span><span>Tests</span><span>Présence</span><span>Matchs</span></div>`).join('')}${L.map(({j,g,t,m})=>`<button type="button" class="eff mj" data-a="joueur" data-id="${j.id}"><b>${esc(nom(j))}</b><span>${fr(g)}</span><span>${t==null?'–':t+' %'}</span><span>${fr(m)}</span></button>`).join('')}</div>
+ <div class="grille">${['','e2'].map(c=>`<div class="eff ${c}"><button type="button" data-a="tri" data-v="" aria-label="${js.length} ${jr(js.length)}, ordre alphabétique">${js.length} ${jr(js.length)}</button>${th('g','Tests')}${th('t','Présence')}${th('m','Matchs')}</div>`).join('')}${L.map(({j,g,t,m})=>`<button type="button" class="eff mj" data-a="joueur" data-id="${j.id}"><b>${esc(nom(j))}</b><span>${fr(g)}</span><span>${t==null?'–':t+' %'}</span><span>${fr(m)}</span></button>`).join('')}</div>
  <div>${btn('bilan','Bilans en image','g')}</div></section></div>`}
 
 const det=(k,t,h)=>`<details class="det" id="dt_${k}" ${ui.det?.[k]?'open':''}><summary>${t}</summary><div>${h}</div></details>`;
@@ -701,6 +704,7 @@ const finConf=f=>{delete confs[f];$(f)?.classList.remove('att');main.querySelect
 const vise=()=>{main.querySelectorAll('.cel.cib').forEach(e=>e.classList.remove('cib'));$('c_'+cible.replace('|','_'))?.classList.add('cib');const q=$('chrqui');if(q)q.innerHTML=cibleC()};
 main.addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input.cel'))return;t.select();if($('chrbtn')&&!chr){cible=t.dataset.p+'|'+t.dataset.k;vise()}});
 const ACT={
+ tri(d){const[k,z]=(ui.tri||'').split(':');ui.tri=d.v?d.v+':'+(k==d.v&&z=='1'?-1:1):''},
  sauvegarde(){$('dlg').close();dl.save({filename:`carnet-du-coach-${today()}.json`,data:JSON.stringify({app:'carnet-du-coach',v:1,date:today(),donnees:reel},null,1)}).then(()=>toast('Sauvegarde téléchargée'),e=>{if(e?.code!='declined')toast('Le fichier n’a pas été enregistré.')});return 1},
  restaurer(){if($('dlg').open)$('dlg').close();ouvre('source');return 1},rfic(){fres.click();return 1},rtxt(){litS($('rcol').value);return 1},deco(){$('dlg').close();self.CDC.deco();return 1}, defaire(){const u=derniere();$('dlg').close();if(!u)return;for(const{i,t}of u.d){modif('tests',i,{v:Object.fromEntries(avL(t).map(({k,a})=>[k,a])),av:[],avs:0})}toast('Dernière sauvegarde annulée')},
  defairem(){$('dlg').close();const m=S.matchs[ui.m];if(!m.av?.length)return;const pa={notes:{},av:[]};for(const{p,k,a}of m.av)if(p=='_')pa[k]=a;else(pa.notes[p]??={})[k]=k=='b'?a||0:a;br={};modif('matchs',ui.m,pa);toast('Dernière sauvegarde annulée')},
