@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Carnet du coach</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.googleapis.com; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#151716" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-title" content="Carnet">
 <style>@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(polices/barlow-400.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(polices/barlow-500.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(polices/barlow-600.woff2) format("woff2")}
 #connexion{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}#connexion[hidden]{display:none}.cx{width:min(100%,360px);display:grid;gap:18px}.cx form{display:grid;gap:14px}.cx label{display:grid;gap:5px;font-weight:500}.cx p{margin:0;min-height:1.4em}#cxb,#cxd{background:var(--sel);color:var(--selt);font-weight:600;min-height:52px}#cxo{text-decoration:underline;text-underline-offset:3px}
 #reseau{background:var(--ink);color:var(--bg);text-align:center;padding:6px 14px;font-size:14px}</style>
@@ -169,6 +169,23 @@ body.plein{overflow:hidden}body.plein .atelier{position:fixed;inset:0;z-index:30
  .atelier{grid-template:"pal pal" auto "board cmd" auto "board film" minmax(0,1fr)/minmax(0,1fr) 128px}.pal{grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:auto;height:auto;min-height:0}.pal button{min-height:52px;font-size:12.5px}
  body.plein .atelier{grid-template-columns:minmax(0,calc((100dvh - 80px)*1.515)) 128px;align-content:start}
  .proc dl>div{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- iPhone : encoche, barre du bas, ni barre de défilement ni rebond ---- */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+html{background:var(--bg);-webkit-text-size-adjust:100%}html,body{overscroll-behavior:none}
+body{padding-top:var(--st)}body::before{content:"";position:fixed;z-index:70;inset:0 0 auto;height:var(--st);background:#151716;pointer-events:none}
+.gh,.mcb{top:var(--st)}dialog,.rl,body.plein .atelier{overscroll-behavior:contain}
+.svb{padding-bottom:calc(10px + var(--sb))}body.saisie main{padding-bottom:calc(100px + var(--sb))}
+body.plein .atelier{padding:calc(10px + var(--st)) max(10px,var(--sr)) calc(10px + var(--sb)) max(10px,var(--sl))}
+@media(pointer:coarse){*{scrollbar-width:none}::-webkit-scrollbar{display:none}body{min-height:calc(100dvh + 1px)}}
+@media(max-width:860px){nav{padding:4px max(2px,var(--sr)) calc(8px + var(--sb)) max(2px,var(--sl))}main{padding-bottom:calc(100px + var(--sb))}#toast{bottom:calc(84px + var(--sb))}}
+@media(max-width:719px){.large{padding-top:calc(14px + var(--st))}.bsv{padding-bottom:calc(14px + var(--sb))}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+ body{padding-left:calc(74px + var(--sl));padding-right:var(--sr)}body.saisie{padding-left:var(--sl)}
+ nav{width:calc(74px + var(--sl));padding:calc(2px + var(--st)) 0 calc(2px + var(--sb)) var(--sl)}
+ main{padding-bottom:calc(24px + var(--sb))}.svb{padding-bottom:calc(6px + var(--sb))}#toast{bottom:calc(24px + var(--sb))}
+ body.plein .atelier{padding:calc(8px + var(--st)) max(8px,var(--sr)) calc(8px + var(--sb)) max(8px,var(--sl))}
+ .large{padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr))}.bsv{padding-bottom:calc(8px + var(--sb))}
 }
 </style>
 <main id="main"><section class="terrain"><div class="in"><h1>Chargement de vos équipes…</h1></div></section></main>
