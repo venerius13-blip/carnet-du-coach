@@ -1,5 +1,5 @@
 // Garde l'application ouvrable sans réseau. La version en ligne passe toujours en premier.
-const V = 'cdc-13', F = ['./', 'index.html', 'config.js', 'firebase.js', 'hote.js', 'manifest.webmanifest', 'icone-192.png', 'polices/barlow-400.woff2', 'polices/barlow-500.woff2', 'polices/barlow-600.woff2'];
+const V = 'cdc-14', F = ['./', 'index.html', 'config.js', 'firebase.js', 'hote.js', 'manifest.webmanifest', 'icone-192.png', 'polices/barlow-400.woff2', 'polices/barlow-500.woff2', 'polices/barlow-600.woff2'];
 addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(F.map(u => new Request(u, { cache: 'no-cache' }))))); skipWaiting(); });
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('cdc-') && k !== V).map(k => caches.delete(k)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
