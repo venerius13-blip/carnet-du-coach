@@ -690,9 +690,8 @@ function hexagone(x,T,cx,cy,R,L){const A=i=>-Math.PI/2+i*Math.PI/3,pt=(i,r)=>[cx
  trace(s=>r(s.n));x.fillStyle='rgba(27,42,120,.62)';x.fill();
  if(av){trace(s=>r(s.a??s.n));x.fillStyle='rgba(200,204,209,.72)';x.fill();x.strokeStyle='#8d949b';x.lineWidth=2;x.stroke()}
  trace(s=>r(s.n));x.strokeStyle=B;x.lineWidth=3.5;x.stroke();
- L.forEach((s,i)=>{const v=s.n==null?'–':String(s.n),C=s.n==null?'#a1a9a5':B,m=s.n==null?'#8a9298':'#3c4440';
-  if(i%3==0){x.font='500 20px Barlow,Arial,sans-serif';const a=x.measureText(s.l+' ').width;x.font='600 23px Barlow,Arial,sans-serif';const w=a+x.measureText(v).width,Y=i?cy+R+30:cy-R-13;T(s.l,cx-w/2,Y,20,500,m);T(v,cx-w/2+a,Y,23,600,C)}
-  else{const[X,Y]=pt(i,R+13),al=i<3?'left':'right';T(s.l,X,Y,20,500,m,al);T(v,X,Y+24,23,600,C,al)}});
+ // Pas de chiffre ici : seulement la forme et les noms, en gris clair si la famille n'est pas encore notée
+ L.forEach((s,i)=>{const m=s.n==null?'#a1a9a5':'#3c4440',[X,Y]=pt(i,R+13);if(i%3==0)T(s.l,cx,i?cy+R+30:cy-R-13,21,500,m,'center');else T(s.l,X,Y+7,21,500,m,i<3?'left':'right')});
  if(av)T('En gris : test précédent',cx,cy+R+58,18,400,'#5c6460','center')}
 function affiche(x,H){const id=bil.id,j=S.joueurs[id],e=eq(),ds=jours(+bil.per),W=1080,M=64,D=W-2*M,INK='#1b1f1d',MUT='#5c6460',LIN='#dfe2e0',V='#3f6b54',R='#8f4640';
  x.fillStyle='#fff';x.fillRect(0,0,W,H);if(H>10&&fili.naturalWidth){const h=900,w=h*fili.naturalWidth/fili.naturalHeight;x.globalAlpha=.075;x.drawImage(fili,W-w+70,H-h+50,w,h);x.globalAlpha=1}x.textBaseline='alphabetic';let y=0;
